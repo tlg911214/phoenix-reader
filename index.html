@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phoenix Reader support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f3ed,#16191a);--card:light-dark(#ffffff,#1f2425);--ink:light-dark(#242923,#e9ebe6);--soft:light-dark(#5d645e,#a9b0aa);--green:light-dark(#456455,#8fb8a2);--line:light-dark(#e2ddd1,#2d3335);--page:light-dark(#fbf3e2,#2a2f2c);--edge:light-dark(#e8dcc3,#3a403c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(38px,6vw,56px)}
+h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:14px}
+h3{font-size:21px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--green)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{font-size:19px;color:var(--soft);margin-top:16px}
+.hero svg{width:100%;height:auto;display:block}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600}
+nav a:first-child{background:var(--green);border-color:var(--green);color:var(--bg)}
+nav a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:22px}
+.promise div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.promise b{display:block;font-family:Newsreader,Georgia,serif;font-size:22px;color:var(--green);margin-bottom:4px}
+.promise span{color:var(--soft);font-size:15px}
+section+section{border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 40px;margin-top:18px}
+.cols p{color:var(--soft)}
+.meta{color:var(--soft);font-size:14px;margin-bottom:18px}
+.contact{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-top:26px}
+.contact strong{font-size:18px}
+ul{margin:0 0 12px;padding-left:20px;max-width:68ch}
+li{margin-bottom:6px}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:460px}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>Phoenix Reader</h1>
+      <p>A quiet e-book reader for iPad. Read the books you already own, with a page that turns like paper. No account, no ads, nothing collected.</p>
+      <nav aria-label="Sections">
+        <a href="#privacy">Privacy policy</a>
+        <a href="#support">Help &amp; support</a>
+        <a href="#zh">繁體中文</a>
+      </nav>
+    </div>
+    <svg viewBox="0 0 520 360" role="img" aria-label="An open book with its right-hand page curling over">
+      <ellipse cx="262" cy="330" rx="230" ry="16" fill="var(--line)"/>
+      <path d="M40 70 Q150 40 258 78 L258 318 Q150 284 40 312 Z" fill="var(--page)" stroke="var(--edge)" stroke-width="3"/>
+      <path d="M258 78 Q370 40 480 70 L480 312 Q370 284 258 318 Z" fill="var(--page)" stroke="var(--edge)" stroke-width="3"/>
+      <path d="M258 78 L258 318" stroke="var(--edge)" stroke-width="4"/>
+      <g stroke="var(--edge)" stroke-width="6" stroke-linecap="round">
+        <path d="M74 110 Q150 92 226 116"/><path d="M74 140 Q150 122 226 146"/><path d="M74 170 Q150 152 226 176"/><path d="M74 200 Q150 182 206 202"/><path d="M74 236 Q150 218 226 242"/><path d="M74 266 Q130 252 180 262"/>
+        <path d="M292 116 Q370 92 446 110"/><path d="M292 146 Q370 122 446 140"/><path d="M292 176 Q340 160 380 162"/>
+      </g>
+      <path d="M380 312 Q420 250 480 230 L480 312 Z" fill="var(--edge)" opacity=".55"/>
+      <path d="M480 230 Q412 236 372 300 Q430 300 480 312 Z" fill="var(--card)" stroke="var(--edge)" stroke-width="3"/>
+      <path d="M440 40 L452 40 L452 96 L446 88 L440 96 Z" fill="#c0392b"/>
+      <path d="M150 20 C176 36 186 60 172 86 C168 62 158 48 140 40 Z" fill="var(--green)"/>
+      <path d="M126 30 C146 40 156 58 150 78 C142 60 132 50 118 46 Z" fill="var(--green)" opacity=".7"/>
+    </svg>
+  </div>
+  <div class="wrap promise">
+    <div><b>Nothing collected</b><span>No account, analytics, ads or tracking.</span></div>
+    <div><b>Stays on your iPad</b><span>Books, bookmarks and settings live in the app.</span></div>
+    <div><b>Works offline</b><span>The app never needs the internet.</span></div>
+  </div>
+</header>
+
+<section class="band" id="privacy">
+  <div class="wrap">
+    <h2>Privacy policy</h2>
+    <p class="meta">Last updated December 21, 2026 · Applies to Phoenix Reader for iPad</p>
+    <p>Phoenix Reader does not collect, transmit, sell or share any personal data. The developer cannot see what you read or anything you store in the app.</p>
+    <div class="cols">
+      <div><h3>Your books</h3><p>Files you import are copied into the app's private storage on your device. Titles, folders, bookmarks, reading positions and settings are stored there too.</p></div>
+      <div><h3>No network use</h3><p>The app has no account, no ads, no analytics and no tracking. Remote images and scripts inside HTML books are not loaded.</p></div>
+      <div><h3>On-device features</h3><p>Smart Tidy and duplicate detection read your books only on your device. Nothing is uploaded.</p></div>
+      <div><h3>Backups</h3><p>If you use iCloud Backup or back up to a computer, the app's data may be included in that backup under your own settings and Apple's privacy policy.</p></div>
+      <div><h3>Deleting data</h3><p>Delete a book in the app to remove its copy, or delete the app to remove everything it stored. Your original files are not affected.</p></div>
+      <div><h3>Children</h3><p>The app does not collect data from anyone, including children.</p></div>
+    </div>
+    <p style="margin-top:8px">If this policy changes, the new version will be posted on this page with a new date.</p>
+    <p>Questions about this policy: email 1641922569@qq.com.</p>
+  </div>
+</section>
+
+<section class="band" id="support">
+  <div class="wrap">
+    <h2>Help &amp; support</h2>
+    <div class="cols">
+      <div><h3>How do I add books?</h3><p>On the shelf, tap + and choose Import Books to pick files from the Files app, or Import Folder to bring in a whole folder with its subfolders. You can also share a file to Phoenix Reader from another app.</p></div>
+      <div><h3>Which formats work?</h3><p>EPUB, MOBI, AZW3, FB2, PDF, TXT, HTML, RTF, DOCX and CBZ comics.</p></div>
+      <div><h3>Why won't a book open?</h3><p>Books bought from a store with DRM protection can only be read in that store's app. Phoenix Reader shows a message when a file is protected or damaged.</p></div>
+      <div><h3>How do I turn pages?</h3><p>Drag from the right edge for a page curl, or tap the left or right side. Tap the middle of the page for the menu, contents, bookmarks and settings.</p></div>
+      <div><h3>What does Smart Tidy do?</h3><p>It suggests folders by author, series, subject or format. You see the plan first, nothing moves until you confirm, and you can undo it.</p></div>
+      <div><h3>How do I change the language?</h3><p>The app follows your iPad's language. Tap the globe on the shelf to choose English, Simplified Chinese or Traditional Chinese.</p></div>
+    </div>
+    <div class="contact">
+      <strong>Contact</strong>
+      <p style="margin:6px 0 0">Questions, bugs or ideas: email <span id="mail">1641922569@qq.com</span>. Please include your iPad model and iPadOS version.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="zh" lang="zh-Hant">
+  <div class="wrap">
+    <h2>繁體中文</h2>
+    <div class="cols">
+      <div><h3>隱私權政策</h3><p>棲鳳看書（Phoenix Reader）不收集、不上傳、不販售、不分享任何個人資料。匯入的書、書籤、閱讀位置與設定只儲存在你 iPad 上的 App 裡，開發者看不到。App 沒有帳號、廣告、分析或追蹤，也不需要網路。智慧整理與重複檢查只在你的裝置上進行。刪除 App 會一併刪除它儲存的內容，你原本的檔案不受影響。</p></div>
+      <div><h3>使用說明</h3><p>在書架點「＋」即可從「檔案」匯入書籍或整個資料夾。支援 EPUB、MOBI、AZW3、FB2、PDF、TXT、HTML、RTF、DOCX 與 CBZ 漫畫；有 DRM 保護的書無法開啟。點書架上的地球圖示可切換介面語言。如有問題，請寄信到上方的聯絡信箱。</p></div>
+      <div><h3>聯絡我們</h3><p>問題、錯誤回報或建議，請寄信到 1641922569@qq.com，並註明 iPad 型號與 iPadOS 版本。</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">Phoenix Reader does not include or sell books. Please import files you have the right to read.</div>
+</footer>
+</body>
+</html>
